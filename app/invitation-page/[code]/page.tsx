@@ -8,6 +8,7 @@ import Gallery from "./Gallery"
 import IntroSection from "./IntroSection"
 import DateMapsRow from "./DateMapsRow"
 import type { Metadata } from "next"
+import Link from "next/link"
 import { t, Lang } from "./Translations"
 import FaviconSetter from "./FavIconSetter"
 import IntroAlbum from "./IntroAlbum"
@@ -81,6 +82,15 @@ export default async function InvitationPage({
       <ViewportFix />
       {wedding.logo_url && <FaviconSetter url={wedding.logo_url} />}
       {wedding.music_url && <MusicPlayer musicUrl={wedding.music_url} />}
+      <Link href={`/invitation-page/${code}/town`} style={{
+        position: "fixed", bottom: 24, left: 24, zIndex: 999,
+        height: 38, padding: "0 14px", borderRadius: 19, display: "flex", alignItems: "center",
+        background: "rgba(44,44,42,0.88)", border: "1px solid rgba(184,150,90,0.5)", color: "#e8d5a3",
+        fontFamily: "'Poppins', sans-serif", fontSize: 12, letterSpacing: "0.05em", textDecoration: "none",
+        backdropFilter: "blur(8px)", boxShadow: "0 2px 16px rgba(0,0,0,0.3)",
+      }}>
+        🏰 {lang === "id" ? "Jelajahi Kota" : "Explore Town"}
+      </Link>
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
